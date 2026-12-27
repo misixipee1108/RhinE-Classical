@@ -1,51 +1,68 @@
 # RhinE Classical
 
-Follow an orchestral score while you listen in foobar2000. Switch to the orchestra view and watch the sections light up as they come in.
+RhinE Classical is a classical music extension for foobar2000, distributed as a complete [RhinE](https://github.com/ericzhang12111-cell/RhinE) theme. It aligns a recording with the measures in an orchestral score. The score reader follows playback, while the orchestra view highlights the sections playing at the current position.
 
-**[Download 1.9.1 for Windows x64 · 814 MiB](https://github.com/misixipee1108/RhinE-Classical/releases/download/v1.9.1/RhinE-Classical-1.9.1.zip)** · [Releases](https://github.com/misixipee1108/RhinE-Classical/releases) · [简体中文](../README.md) · [Credits](CREDITS.md)
+**[Download 1.9.1 for Windows x64 · 814.2 MiB](https://github.com/misixipee1108/RhinE-Classical/releases/download/v1.9.1/RhinE-Classical-1.9.1.zip)** · [Releases](https://github.com/misixipee1108/RhinE-Classical/releases) · [Installation guide in Chinese](CLASSICAL_INSTALL.md) · [Report an issue](https://github.com/misixipee1108/RhinE-Classical/issues) · [简体中文](../README.md)
 
-![The orchestra view during the finale of Tchaikovsky’s Sixth Symphony](images/orchestra.png)
+## Features
 
-*The violas, cellos and double basses are playing here in the finale of Tchaikovsky’s Sixth Symphony.*
+| Feature | Description |
+| --- | --- |
+| Score acquisition | Match tracks to IMSLP scores using composer, catalogue number, track title and album metadata. Download selected works or an entire playlist. Multiple movements can share a single PDF. |
+| Reading and annotation | Read PDF pages side by side, zoom in for continuous vertical scrolling and annotate individual passages. Annotations are stored separately from the PDF. |
+| Optical music recognition (OMR) | Detect staves, measures and notes, then generate MusicXML for each movement. Process batches locally or configure an optional model API. |
+| Score synchronization | Highlight the estimated current measure, turn pages automatically and reposition the highlight after seeking. Manual calibration adjusts the offset. |
+| Synchronized orchestra highlighting | See active instrument sections in the ORCH seating plan. Use the section timeline to navigate between entrances, set an A–B loop or save a passage as a bookmark. |
 
-## Install
+## Requirements
 
-Install [64-bit foobar2000 v2](https://www.foobar2000.org/download) on Windows, then close the player. Extract the ZIP, run `install.cmd` and select the folder containing `foobar2000.exe`. Setup will offer to install Columns UI and JSplitter if you need them.
+| Component | Requirement |
+| --- | --- |
+| System and player | Windows 10 or 11 x64 and [64-bit foobar2000 v2](https://www.foobar2000.org/download). Standard and portable installations are supported. |
+| Interface | Columns UI and JSplitter. If either component is missing, setup offers to download Columns UI 3.7.0 and JSplitter 3.9.4 as needed. |
+| Online score acquisition | Internet access. The embedded IMSLP verification window requires Microsoft Edge WebView2 Runtime. |
+| Recognition and synchronization | Generating alignment data from PDFs requires [64-bit Python 3.12](https://www.python.org/downloads/windows/) with the Python Launcher and Tcl/Tk. The PDF reader is included. |
+| Free disk space | Allow **3 GB** for the base installation or **8 GB total** with recognition, including dependencies, models and installation caches. Your score library and subsequent processing caches require additional space. |
 
-If you already use RhinE, setup replaces the existing Audio Archive theme files. Run `uninstall.cmd` to restore your previous layout.
+These estimates assume the ZIP, extraction folder and player profile are on the same drive. The ZIP is 814.2 MiB, the extracted folder is 852.1 MiB and setup copies approximately 851.6 MiB to the player profile.
 
-## Pick a recording
+## Installation
 
-Play a movement and open **05 总谱** (Score). Choose **导入 PDF** to open a score you already have, or **获取当前总谱** to look it up on IMSLP.
+1. Install 64-bit foobar2000 v2 and close the player. Download and extract the entire `RhinE-Classical-1.9.1.zip` archive.
+2. Run `install.cmd`. If prompted, select the folder containing `foobar2000.exe`. Follow the prompts to install components and import the layout. Upgrading from RhinE replaces the existing Audio Archive theme files.
+3. For local recognition, install Python as specified above. Open **05 总谱 → 更多 → 识谱任务 → 安装识谱组件** and confirm the download of the dependencies and models.
 
-To find scores for several tracks, choose **从歌单选曲**, select the tracks you want and click **获取所选**. Movements from the same work can share a PDF. Open **下载与谱库** to check downloads, finish verification or switch editions.
+## Usage
 
-![The current measure highlighted in a two-page view](images/reader.png)
+### Import or download a score
 
-*The same passage in the score. P. Jurgenson edition, circa 1901, [IMSLP #105425](https://imslp.org/wiki/Symphony_No.6,_Op.74_(Tchaikovsky,_Pyotr)).*
+Play a recording and open **05 总谱**. Select **导入 PDF** to associate a local file or **获取当前总谱** to search IMSLP. For a batch, open **从歌单选曲**, select the tracks and click **获取所选**. The **下载与谱库** view lists downloads, pending verification requests and available editions. If IMSLP requests verification, complete it in the embedded window to resume the queue.
 
-Full pages sit side by side on a wide screen. Zoom in with `Ctrl` + mouse wheel to scroll vertically. Choose **画笔** to mark a passage and press `Ctrl+Z` to undo. The player saves your annotations separately from the PDF.
+Use the left and right arrow keys to turn pages and `Ctrl` + mouse wheel to zoom. Select **画笔** to annotate a page and press `Ctrl+Z` to undo.
 
-## Follow the score
+### Recognition and score synchronization
 
-For your first listen, try a recording with one track per movement.
+1. Add an imported PDF to the library with **更多 → 当前 PDF 加入谱库**. Downloaded scores are added automatically.
+2. Open **更多 → 识谱任务**, select the work and choose **本地识谱**. If the status is **待分章**, use **确认乐章** to check the first page of each movement.
+3. Play the corresponding movement as a separate track. Click **开始跟随** in the task list or **跟随播放** in the reader. The first synchronization analyzes the recording locally and caches the alignment.
+4. To correct drift, right-click the measure currently playing and select **从这里跟随播放**. Manual page turns and annotations pause automatic following. Select **继续跟随** to resume.
 
-1. **Set up recognition.** Install [64-bit Python 3.12](https://www.python.org/downloads/windows/) with the Python Launcher and Tcl/Tk. Open **05 总谱 → 更多 → 识谱任务** and select **安装识谱组件**. The first download takes a few GB.
-2. **Process the score.** For a local file, choose **更多 → 当前 PDF 加入谱库** to add it to your library. In **识谱任务**, select the work and click **本地识谱**. If you see **待分章**, use **确认乐章** to check where each movement begins.
-3. **Start listening.** Play the matching track and click **开始跟随**. The orange highlight follows the music and pages turn automatically. If you browse ahead or stop to annotate a passage, click **继续跟随** to return to the music.
+Enable **导入或下载后，自动批量识谱** under **存储位置** to process new scores automatically. Recognition runs locally by default. **05 总谱 → API 设置** provides separate options for track matching and assisted score recognition.
 
-If the highlight drifts, right-click the measure you hear and choose **从这里跟随播放**. When only page positions are available, the player estimates page turns from the length of the movement.
+### Synchronized orchestra highlighting
 
-To process new scores automatically, open **存储位置** and select **导入或下载后，自动批量识谱**.
+Play a recording linked to a recognized score and open **04 信号 → ORCH → 交响乐**. Select a section to display its timeline, then use **上次进入** or **下次进入** to seek to its previous or next entrance. Switching between **查看总谱** and **查看乐团** preserves the playback position.
 
-## Listen for a section
+Scan quality, repeats and differences between editions and performances affect synchronization. If only the page range is available, the reader estimates page turns from the movement duration and leaves section highlighting off.
 
-Open **04 信号 → ORCH → 交响乐**. To follow the horns, for example, click their seats and choose **上次进入** or **下次进入** to jump to their previous or next entrance. Use an A–B loop to hear a phrase again or bookmark it for later.
-
-Recognition and alignment run locally by default. For tricky album tags or hard-to-read movement headings, you can connect your own model under **05 总谱 → API 设置**.
+[Batch acquisition and CD images](SCORE_ACQUISITION.md) · [API settings](SCORE_ACQUISITION.md#配置识谱-api) · [Upgrades and removal](CLASSICAL_INSTALL.md#维护) · [Build from source](BUILD.md)
 
 ## Credits
 
-RhinE Classical builds on [RhinE](https://github.com/ericzhang12111-cell/RhinE). Its visual roots include [RhineLabUI](https://github.com/LBEILC/RhineLabUI) and [Rhine Music Demo](https://github.com/RonaldDeng/Rhine-Music-Demo). Score recognition uses [NoteLens](https://github.com/2033672081-glitch/NoteLens) and [Copista-28m](https://huggingface.co/kobimusic/copista-28m).
+The interface follows [RhinE](https://github.com/ericzhang12111-cell/RhinE)'s archive terminal design, Swiss grid typography and single accent color. Visual references include the [Arknights Rhine Lab feature](https://www.bilibili.com/video/BV1rr4y1b7sz/), [RhineLabUI](https://github.com/LBEILC/RhineLabUI) and [Rhine Music Demo](https://github.com/RonaldDeng/Rhine-Music-Demo). The orchestra stage uses layered [Blender](https://www.blender.org/) renders.
 
-[Projects, art references and licenses](CREDITS.md) · [MIT license](../LICENSE) · [Build from source](BUILD.md) · [Report an issue](https://github.com/misixipee1108/RhinE-Classical/issues)
+- **Player and interface** — [foobar2000](https://www.foobar2000.org/), [Columns UI](https://github.com/reupen/columns_ui), [JSplitter](https://github.com/dima-lur/jsplitter)
+- **Scores and recognition** — [IMSLP](https://imslp.org/), [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [NoteLens](https://github.com/2033672081-glitch/NoteLens), [Copista-28m](https://huggingface.co/kobimusic/copista-28m)
+- **Score alignment** — [music21](https://www.music21.org/), [SciPy](https://scipy.org/)
+
+[Full credits and third-party licenses](CREDITS.md) · [MIT license](../LICENSE)

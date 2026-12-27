@@ -1,61 +1,70 @@
 # RhinE Classical
 
-RhinE Classical 是一款基于 [RhinE](https://github.com/ericzhang12111-cell/RhinE) 的 foobar2000 古典音乐欣赏插件。听交响曲时，你可以跟着录音读总谱，也可以切到乐团视图，看看此刻有哪些乐器在演奏。
+RhinE Classical 是基于 [RhinE](https://github.com/ericzhang12111-cell/RhinE) 的 foobar2000 古典音乐欣赏插件，以完整主题包的形式发布。
 
-**[下载 1.9.1 安装包 · Windows x64 · 814 MiB](https://github.com/misixipee1108/RhinE-Classical/releases/download/v1.9.1/RhinE-Classical-1.9.1.zip)**　·　[安装指南](docs/CLASSICAL_INSTALL.md)　·　[版本记录](https://github.com/misixipee1108/RhinE-Classical/releases)　·　[English](docs/README.en.md)
+插件通过乐谱识别和录音对齐实现**曲谱同步**与**乐团同步高亮**。播放时，总谱标出当前小节，乐团座次图显示正在演奏的乐器组。
 
-![柴可夫斯基《第六交响曲》第四乐章的乐团视图](docs/images/orchestra.png)
+**[下载 RhinE Classical 1.9.1（Windows x64，814.2 MiB）](https://github.com/misixipee1108/RhinE-Classical/releases/download/v1.9.1/RhinE-Classical-1.9.1.zip)** · [版本记录](https://github.com/misixipee1108/RhinE-Classical/releases) · [安装指南](docs/CLASSICAL_INSTALL.md) · [问题反馈](https://github.com/misixipee1108/RhinE-Classical/issues) · [English](docs/README.en.md)
 
-*柴可夫斯基《第六交响曲》第四乐章。舞台前方亮起的是中提琴、大提琴和低音提琴。*
+## 主要功能
 
-## 安装
+| 功能 | 说明 |
+| --- | --- |
+| 总谱获取与管理 | 根据作曲家、作品号、曲名和专辑等信息从 IMSLP 匹配总谱。支持批量选曲、整张歌单下载，以及同一作品的多个乐章共用一份总谱。 |
+| 总谱阅读与批注 | 支持本地 PDF 导入、横向多页排版、放大后纵向滚动和手写批注。批注单独保存，保留原始 PDF。 |
+| 光学乐谱识别（OMR） | 识别总谱中的谱表、小节和音符，按乐章生成 MusicXML。支持本地批量识谱，也可配置模型 API 辅助识别。 |
+| 曲谱同步 | 根据录音与总谱的对齐结果高亮当前小节、自动翻页。拖动播放进度时重新定位，支持手动校准。 |
+| 乐团同步高亮 | 在 ORCH 乐团座次图中标示当前演奏的乐器组。可通过声部时间轴定位上一次或下一次进入，设置 A–B 循环并保存片段书签。 |
 
-在 Windows 上装好 [64 位 foobar2000 v2](https://www.foobar2000.org/download)，退出播放器。把下载的 ZIP 完整解压，双击 `install.cmd`，选择 `foobar2000.exe` 所在的文件夹，按提示完成安装。
+## 安装要求
 
-从 RhinE 升级时会替换原有的主题文件。[升级与卸载说明](docs/CLASSICAL_INSTALL.md#维护)
+| 项目 | 要求 |
+| --- | --- |
+| 操作系统与播放器 | Windows 10 或 11 x64，[foobar2000 v2 64 位](https://www.foobar2000.org/download)，支持标准安装和便携安装。 |
+| 界面组件 | Columns UI 和 JSplitter。安装程序按需下载 Columns UI 3.7.0 和 JSplitter 3.9.4。 |
+| 在线获取总谱 | 需要网络连接。IMSLP 的内置验证窗口使用 Microsoft Edge WebView2 Runtime。 |
+| 本地识谱与同步 | 从 PDF 生成同步数据需另装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，安装时勾选 Python Launcher 和 Tcl/Tk。PDF 阅读器已随包提供。 |
+| 可用磁盘空间 | 基础安装建议预留 **3 GB**。同时安装识谱组件建议共预留 **8 GB**，含依赖、模型和安装缓存。个人谱库及后续识谱缓存另计。 |
 
-## 从歌单里挑一首曲子
+以上空间按安装包、解压目录和播放器配置目录位于同一磁盘估算。分盘安装时，参见[磁盘空间说明](docs/CLASSICAL_INSTALL.md#磁盘空间)。
 
-播放一个乐章，打开 **05 总谱**。手边有现成的谱子，点「导入 PDF」就能读。想在线找谱，点「获取当前总谱」，播放器会根据曲名、作曲家和专辑信息去 IMSLP 查找。
+## 安装步骤
 
-想批量找谱，点「从歌单选曲」，搜「柴六」或「马四」，勾选几个乐章，再点「获取所选」。同一部作品的乐章可以共用一份总谱。下载进度、其他版本和待验证的任务都在「下载与谱库」里。
+1. 安装 64 位 foobar2000 v2，退出播放器。下载并完整解压 `RhinE-Classical-1.9.1.zip`。
+2. 双击解压目录中的 `install.cmd`。如需指定安装位置，选择包含 `foobar2000.exe` 的文件夹，按提示安装组件并导入界面布局。从 RhinE 升级会替换原有的 Audio Archive 主题文件。
+3. 启用本地识谱时，先安装上述 Python 环境，再进入 **05 总谱 → 更多 → 识谱任务 → 安装识谱组件**，确认联网下载依赖与模型。
 
-![阅读视图并排显示两页总谱，橙色高亮标出当前小节](docs/images/reader.png)
+## 使用方法
 
-*同一段音乐，切回总谱就能看到弦乐各声部的写法。谱例选自 P. Jurgenson 约 1901 年版，[IMSLP #105425](https://imslp.org/wiki/Symphony_No.6,_Op.74_(Tchaikovsky,_Pyotr))。*
+### 导入或下载总谱
 
-宽屏上可以并排看几页。想看清某一行，用 `Ctrl` + 滚轮放大，谱面会自动切换到纵向滚动。点「画笔」可以随手圈几笔，按 `Ctrl+Z` 撤销。批注会自动保存，原 PDF 保持不变。
+播放录音，进入 **05 总谱**。选择「导入 PDF」关联本地文件，或选择「获取当前总谱」从 IMSLP 查找。批量获取时，进入「从歌单选曲」，勾选曲目后点击「获取所选」。「下载与谱库」集中显示下载进度、待验证任务和可用版本。IMSLP 要求验证时，在内置窗口完成验证后，下载会自动继续。
 
-## 让总谱跟着音乐走
+阅读时使用左右方向键翻页，按住 `Ctrl` 滚动鼠标滚轮缩放。选择「画笔」添加批注，按 `Ctrl+Z` 撤销。
 
-第一次用跟随功能，可以先挑一张按乐章分轨的专辑。
+### 识谱与曲谱同步
 
-1. **安装识谱组件**　先装好 [Python 3.12 x64](https://www.python.org/downloads/windows/)，勾选 Python Launcher 和 Tcl/Tk。打开「05 总谱 → 更多 → 识谱任务」，点「安装识谱组件」。首次下载模型和依赖需要几 GB 空间。
-2. **识别总谱**　如果用的是本地 PDF，先在「更多」里点「当前 PDF 加入谱库」。回到「识谱任务」，勾选作品，点「本地识谱」。看到「待分章」时，点「确认乐章」核对每个乐章从哪一页开始。
-3. **跟随播放**　播放对应的乐章，点「开始跟随」。橙色高亮会跟着音乐移动，读到页尾时自动翻页。手动翻谱或做批注时，跟随会暂停。点「继续跟随」就能回到正在播放的位置。
+1. **加入谱库**　本地导入的总谱可通过「更多 → 当前 PDF 加入谱库」添加。在线下载的总谱自动入库。
+2. **识别乐章**　在「更多 → 识谱任务」中勾选作品，点击「本地识谱」。若任务显示「待分章」，点击「确认乐章」核对各乐章的起始页。
+3. **开始同步**　播放对应乐章的独立音轨。在「识谱任务」中点击「开始跟随」，或在阅读页点击「跟随播放」。首次同步时，插件在本机分析录音并缓存对齐结果。
+4. **校准位置**　若高亮与演奏进度有偏差，右键点击当前演奏的小节，选择「从这里跟随播放」。手动翻页或批注会暂停页面跟随，点击「继续跟随」可恢复。
 
-如果高亮走快了或慢了，右键点正在演奏的小节，选择「从这里跟随播放」。遇到只能定位到页的谱本，播放器会按乐章进度估算翻页时间。
+在「存储位置」中勾选「导入或下载后，自动批量识谱」可自动处理新入库的总谱。默认使用本地识谱，曲目匹配和辅助识谱可在「05 总谱 → API 设置」中分别配置。
 
-想让新谱入库后自动识别，可以在「存储位置」勾选「导入或下载后，自动批量识谱」。
+### 乐团同步高亮
 
-## 跟着一个声部听
+播放已完成识谱并关联总谱的录音，进入 **04 信号 → ORCH → 交响乐**。点击乐器组查看声部时间轴，选择「上次进入」或「下次进入」跳转到相应位置。通过「查看总谱」和「查看乐团」切换视图时，播放进度保持不变。
 
-打开 **04 信号 → ORCH → 交响乐**，乐团席位会根据总谱和录音的对齐结果亮起。想听听圆号是怎么加入乐团的？点一下圆号席位，再选「上次进入」或「下次进入」，就能直接跳到那一刻。
+小节定位与声部高亮的精度受扫描质量、反复段落和演奏版本影响。仅能确定乐章页段时，插件按乐章时长估算翻页时间，此模式下不生成声部高亮。
 
-遇到喜欢的片段，可以用 A–B 循环多听几遍，或者加个书签，留到下次再听。在「查看总谱」和「查看乐团」之间来回切换，音乐也不会中断。
+[批量获取与整轨 CD](docs/SCORE_ACQUISITION.md) · [API 配置](docs/SCORE_ACQUISITION.md#配置识谱-api) · [升级与卸载](docs/CLASSICAL_INSTALL.md#维护) · [从源码构建](docs/BUILD.md)
 
-## 更多用法
+## 项目来源与致谢
 
-识谱和播放跟随默认在本机完成。碰到专辑标签混乱、乐章标题难辨的情况，也可以在「05 总谱 → API 设置」里选用自己的模型辅助识别。
-
-[批量找谱和整轨 CD](docs/SCORE_ACQUISITION.md)　·　[配置 API](docs/SCORE_ACQUISITION.md#配置识谱-api)　·　[反馈问题](https://github.com/misixipee1108/RhinE-Classical/issues)
-
-## 来源与致谢
-
-RhinE Classical 沿用了 [RhinE](https://github.com/ericzhang12111-cell/RhinE) 的档案终端风格、瑞士排版和单色强调。视觉灵感来自《明日方舟》[莱茵生命特别映像](https://www.bilibili.com/video/BV1rr4y1b7sz/)、[RhineLabUI](https://github.com/LBEILC/RhineLabUI) 和 [Rhine Music Demo](https://github.com/RonaldDeng/Rhine-Music-Demo)。乐团舞台使用 [Blender](https://www.blender.org/) 分层渲染。
+RhinE Classical 沿用 [RhinE](https://github.com/ericzhang12111-cell/RhinE) 的档案终端风格、瑞士网格排版和单色强调。视觉设计参考《明日方舟》[莱茵生命特别映像](https://www.bilibili.com/video/BV1rr4y1b7sz/)、[RhineLabUI](https://github.com/LBEILC/RhineLabUI) 和 [Rhine Music Demo](https://github.com/RonaldDeng/Rhine-Music-Demo)。乐团舞台使用 [Blender](https://www.blender.org/) 分层渲染。
 
 - **播放器与界面**　[foobar2000](https://www.foobar2000.org/) · [Columns UI](https://github.com/reupen/columns_ui) · [JSplitter](https://github.com/dima-lur/jsplitter)
 - **总谱与识谱**　[IMSLP](https://imslp.org/) · [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) · [NoteLens](https://github.com/2033672081-glitch/NoteLens) · [Copista-28m](https://huggingface.co/kobimusic/copista-28m)
 - **乐谱与录音对齐**　[music21](https://www.music21.org/) · [SciPy](https://scipy.org/)
 
-[完整致谢与第三方许可](docs/CREDITS.md)　·　[MIT 许可](LICENSE)　·　[从源码构建](docs/BUILD.md)
+[完整致谢与第三方许可](docs/CREDITS.md) · [MIT 许可](LICENSE)
