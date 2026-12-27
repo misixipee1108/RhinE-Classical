@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "audiveris": {
+  "version": "5.11.0",
+  "url": "https://github.com/Audiveris/audiveris/releases/download/5.11.0/Audiveris-5.11.0-windowsConsole-x86_64.msi",
+  "sha256": "5f1b4e96a12c53c7da426814b76e599363c4181e291855996e0a6878dda95f71",
+  "license": "AGPL-3.0"
+ },
+ "tessdata_eng": {
+  "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata/4.1.0/eng.traineddata",
+  "sha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
+  "license": "Apache-2.0"
+ },
+ "pypdfium2": {
+  "version": "5.14.0",
+  "wheel": "pypdfium2-5.14.0-py3-none-win_amd64.whl",
+  "sha256": "149fd5c6397b8df8bf7911a93506eff0be874f877afe7ac936cf5d37d21a6a06",
+  "license": "Apache-2.0 OR BSD-3-Clause; PDFium and bundled libraries retain their notices"
+ },
+ "audiveris_executable_sha256": "06dbf3b4a5acd4dbbefcf9dfbcef43529ad6afde4ba9330cb856d849cd7fe172",
+ "audiveris_jar_sha256": "47d8e482d6566ebb64d5e8bd121f6a381ca8cef27521000b861885a19413b428"
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "timpani",
+      "name": "Timpani",
+      "name_zh": "定音鼓",
+      "family": "percussion",
+      "x": 0.35,
+      "y": 0.12,
+      "seats": 3,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "percussion",
+      "name": "Percussion",
+      "name_zh": "打击乐",
+      "family": "percussion",
+      "x": 0.65,
+      "y": 0.12,
+      "seats": 3,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "horn",
+      "name": "Horns",
+      "name_zh": "圆号",
+      "family": "brass",
+      "x": 0.18,
+      "y": 0.3,
+      "seats": 4,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "trumpet",
+      "name": "Trumpets",
+      "name_zh": "小号",
+      "family": "brass",
+      "x": 0.4,
+      "y": 0.3,
+      "seats": 3,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "trombone",
+      "name": "Trombones",
+      "name_zh": "长号",
+      "family": "brass",
+      "x": 0.62,
+      "y": 0.3,
+      "seats": 3,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "name_zh": "大号",
+      "family": "brass",
+      "x": 0.83,
+      "y": 0.3,
+      "seats": 1,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "flute",
+      "name": "Flutes",
+      "name_zh": "长笛",
+      "family": "woodwinds",
+      "x": 0.2,
+      "y": 0.49,
+      "seats": 2,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "oboe",
+      "name": "Oboes",
+      "name_zh": "双簧管",
+      "family": "woodwinds",
+      "x": 0.4,
+      "y": 0.49,
+      "seats": 2,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "clarinet",
+      "name": "Clarinets",
+      "name_zh": "单簧管",
+      "family": "woodwinds",
+      "x": 0.6,
+      "y": 0.49,
+      "seats": 2,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "bassoon",
+      "name": "Bassoons",
+      "name_zh": "大管",
+      "family": "woodwinds",
+      "x": 0.8,
+      "y": 0.49,
+      "seats": 2,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "violin_1",
+      "name": "Violin I",
+      "name_zh": "第一小提琴",
+      "family": "strings",
+      "x": 0.12,
+      "y": 0.74,
+      "seats": 12,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "violin_2",
+      "name": "Violin II",
+      "name_zh": "第二小提琴",
+      "family": "strings",
+      "x": 0.31,
+      "y": 0.74,
+      "seats": 10,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "viola",
+      "name": "Violas",
+      "name_zh": "中提琴",
+      "family": "strings",
+      "x": 0.51,
+      "y": 0.74,
+      "seats": 8,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "cello",
+      "name": "Cellos",
+      "name_zh": "大提琴",
+      "family": "strings",
+      "x": 0.71,
+      "y": 0.74,
+      "seats": 8,
+      "size": 1,
+      "angle": 0
+    },
+    {
+      "id": "bass",
+      "name": "Double basses",
+      "name_zh": "低音提琴",
+      "family": "strings",
+      "x": 0.9,
+      "y": 0.72,
+      "seats": 6,
+      "size": 1,
+      "angle": 0
+    },
+    {"id":"harp","name":"Harp","name_zh":"竖琴","family":"percussion","x":0.07,"y":0.60,"seats":1,"size":1,"angle":0},
+    {"id":"piano","name":"Piano","name_zh":"钢琴","family":"keyboard","x":0.93,"y":0.60,"seats":1,"size":1,"angle":0}
+  ]
+}

@@ -1,0 +1,2 @@
+# Install into tools/classical/.venv, after ../requirements.txt.
+pypdfium2==5.14.0

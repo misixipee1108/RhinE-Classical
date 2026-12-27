@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "mode": "test",
+  "time_domain": "recording",
+  "layout": "symphony",
+  "duration_sec": 60,
+  "description": "Synthetic test only. NOT Tchaikovsky score events. No looping.",
+  "events": [
+    {"section":"bassoon","start_sec":0,"end_sec":5},
+    {"section":"viola","start_sec":5,"end_sec":10},
+    {"section":"violin_1","start_sec":10,"end_sec":15},
+    {"section":"flute","start_sec":15,"end_sec":20},
+    {"section":"clarinet","start_sec":15,"end_sec":20},
+    {"section":"horn","start_sec":25,"end_sec":30},
+    {"section":"trumpet","start_sec":28,"end_sec":35},
+    {"section":"timpani","start_sec":40,"end_sec":45},
+    {"section":"cello","start_sec":50,"end_sec":55},
+    {"section":"bass","start_sec":50,"end_sec":55}
+  ]
+}

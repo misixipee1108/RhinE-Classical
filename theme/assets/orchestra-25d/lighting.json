@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "preset": "reference",
+  "presets": {
+    "reference": {
+      "accent": "theme",
+      "activeColour": "theme",
+      "enabled": true,
+      "defaultBrightness": 1.0,
+      "activeBrightness": 0.18,
+      "highlightOpacity": 0.065,
+      "edgeGlow": 0.72,
+      "reflection": 0.042,
+      "attack": 0.18,
+      "sustainPeriod": 3.1,
+      "sustainAmount": 0.12,
+      "release": 0.42,
+      "scan": 0.46,
+      "globalAudio": 0.012,
+      "particles": {
+        "enabled": false,
+        "preset": "architectural",
+        "arcCount": 24,
+        "arcOpacity": 0.22,
+        "activeCount": 4,
+        "activeOpacity": 0.28,
+        "middleCount": 10,
+        "middleOpacity": 0.075,
+        "cueCount": 12,
+        "cueOpacity": 0.26
+      }
+    },
+    "phosphor": {
+      "accent": "theme", "activeColour": "theme", "enabled": true, "defaultBrightness": 1.0,
+      "activeBrightness": 0.14, "highlightOpacity": 0.045, "edgeGlow": 0.66, "reflection": 0.03,
+      "attack": 0.18, "sustainPeriod": 2.8, "sustainAmount": 0.10, "release": 0.42, "scan": 0.46, "globalAudio": 0.012,
+      "effectStyle": "phosphor", "specularColour": "#ffe8b8", "secondaryColour": "#d89b48"
+    },
+    "tube": {
+      "accent": "theme", "activeColour": "theme", "enabled": true, "defaultBrightness": 1.0,
+      "activeBrightness": 0.14, "highlightOpacity": 0.05, "edgeGlow": 0.62, "reflection": 0.035,
+      "attack": 0.18, "sustainPeriod": 3.8, "sustainAmount": 0.15, "release": 0.48, "scan": 0.40, "globalAudio": 0.012,
+      "effectStyle": "tube", "specularColour": "#fff0c9", "secondaryColour": "#e1a04b"
+    },
+    "neon": {
+      "accent": "theme", "activeColour": "theme", "enabled": true, "defaultBrightness": 1.0,
+      "activeBrightness": 0.10, "highlightOpacity": 0.035, "edgeGlow": 0.84, "reflection": 0.025,
+      "attack": 0.14, "sustainPeriod": 2.4, "sustainAmount": 0.10, "release": 0.38, "scan": 0.58, "globalAudio": 0.012,
+      "effectStyle": "neon", "specularColour": "#fff6da", "secondaryColour": "#f09a3e"
+    },
+    "holographic": {
+      "accent": "theme", "activeColour": "theme", "enabled": true, "defaultBrightness": 1.0,
+      "activeBrightness": 0.11, "highlightOpacity": 0.04, "edgeGlow": 0.76, "reflection": 0.03,
+      "attack": 0.18, "sustainPeriod": 3.2, "sustainAmount": 0.09, "release": 0.42, "scan": 0.46, "globalAudio": 0.012,
+      "effectStyle": "holographic", "specularColour": "#fff4d5", "secondaryColour": "#d8e7e0"
+    },
+    "dust": {
+      "accent": "theme", "activeColour": "theme", "enabled": true, "defaultBrightness": 1.0,
+      "activeBrightness": 0.10, "highlightOpacity": 0.04, "edgeGlow": 0.62, "reflection": 0.035,
+      "attack": 0.18, "sustainPeriod": 4.2, "sustainAmount": 0.14, "release": 0.50, "scan": 0.40, "globalAudio": 0.012,
+      "effectStyle": "dust", "specularColour": "#ffedc4", "secondaryColour": "#f4d7a1"
+    },
+    "matte": {
+      "accent": "theme",
+      "activeColour": "#e6d8bd",
+      "enabled": true,
+      "defaultBrightness": 0.82,
+      "activeBrightness": 0.14,
+      "highlightOpacity": 0.08,
+      "edgeGlow": 0.34,
+      "reflection": 0.025,
+      "attack": 0.24,
+      "sustainPeriod": 4.5,
+      "sustainAmount": 0.025,
+      "release": 0.48,
+      "scan": 0.38,
+      "globalAudio": 0.008
+    }
+  }
+}

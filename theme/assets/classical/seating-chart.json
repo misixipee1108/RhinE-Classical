@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "rows": [
+    {
+      "id": "strings",
+      "label": "STRINGS",
+      "inner": 0.18,
+      "outer": 0.43
+    },
+    {
+      "id": "woodwinds",
+      "label": "WOODWINDS",
+      "inner": 0.46,
+      "outer": 0.65
+    },
+    {
+      "id": "brass",
+      "label": "BRASS",
+      "inner": 0.68,
+      "outer": 0.84
+    },
+    {
+      "id": "percussion",
+      "label": "PERCUSSION / AUX",
+      "inner": 0.87,
+      "outer": 1
+    }
+  ],
+  "sections": [
+    {
+      "id": "violin_1",
+      "label": "VIOLIN I",
+      "short": "VN I",
+      "icon": "violin",
+      "row": "strings"
+    },
+    {
+      "id": "violin_2",
+      "label": "VIOLIN II",
+      "short": "VN II",
+      "icon": "violin",
+      "row": "strings"
+    },
+    {
+      "id": "viola",
+      "label": "VIOLA",
+      "short": "VLA",
+      "icon": "viola",
+      "row": "strings"
+    },
+    {
+      "id": "cello",
+      "label": "CELLO",
+      "short": "VC",
+      "icon": "cello",
+      "row": "strings"
+    },
+    {
+      "id": "bass",
+      "label": "DOUBLE BASS",
+      "short": "CB",
+      "icon": "bass",
+      "row": "strings"
+    },
+    {
+      "id": "flute",
+      "label": "FLUTE",
+      "short": "FL",
+      "icon": "flute",
+      "row": "woodwinds"
+    },
+    {
+      "id": "oboe",
+      "label": "OBOE",
+      "short": "OB",
+      "icon": "oboe",
+      "row": "woodwinds"
+    },
+    {
+      "id": "clarinet",
+      "label": "CLARINET",
+      "short": "CL",
+      "icon": "clarinet",
+      "row": "woodwinds"
+    },
+    {
+      "id": "bassoon",
+      "label": "BASSOON",
+      "short": "BSN",
+      "icon": "bassoon",
+      "row": "woodwinds"
+    },
+    {
+      "id": "horn",
+      "label": "HORN",
+      "short": "HN",
+      "icon": "horn",
+      "row": "brass"
+    },
+    {
+      "id": "trumpet",
+      "label": "TRUMPET",
+      "short": "TPT",
+      "icon": "trumpet",
+      "row": "brass"
+    },
+    {
+      "id": "trombone",
+      "label": "TROMBONE",
+      "short": "TBN",
+      "icon": "trombone",
+      "row": "brass"
+    },
+    {
+      "id": "tuba",
+      "label": "TUBA",
+      "short": "TBA",
+      "icon": "tuba",
+      "row": "brass"
+    },
+    {
+      "id": "timpani",
+      "label": "TIMPANI",
+      "short": "TIMP",
+      "icon": "timpani",
+      "row": "percussion"
+    },
+    {
+      "id": "percussion",
+      "label": "PERCUSSION",
+      "short": "PERC",
+      "icon": "percussion",
+      "row": "percussion"
+    },
+    {
+      "id": "harp",
+      "label": "HARP",
+      "short": "HP",
+      "icon": "harp",
+      "row": "percussion"
+    },
+    {
+      "id": "piano",
+      "label": "PIANO",
+      "short": "PF",
+      "icon": "piano",
+      "row": "percussion"
+    },
+    {
+      "id": "keyboard",
+      "label": "KEYBOARD",
+      "short": "KEYS",
+      "icon": "piano",
+      "row": "percussion"
+    },
+    {
+      "id": "solo",
+      "label": "PIANO",
+      "short": "PF",
+      "icon": "piano",
+      "row": "percussion"
+    }
+  ]
+}

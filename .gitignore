@@ -1,0 +1,9 @@
+dist/
+.classical-test/
+tools/classical/.venv/
+tools/classical/runtime/
+__pycache__/
+*.pyc
+*.dpapi
+.env
+.env.*
